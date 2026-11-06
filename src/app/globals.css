@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Charte Vench (identique au front) : orange #ef7d00, texte #222, police Libre Franklin */
+@theme inline {
+  --color-brand: #ef7d00;
+  --color-brand-light: #fc9425;
+  --color-brand-dark: #d2761e;
+  --color-brand-soft: #fdf4ec;
+  --color-ink: #222222;
+  --color-muted: #777777;
+  --color-line: #dddddd;
+  --color-surface: #f5f5f5;
+  --font-sans: var(--font-libre-franklin), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-libre-franklin), "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: #fafafa;
+  color: var(--color-ink);
+  word-spacing: 0.06em;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  nav,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-display);
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-brand);
+  }
+}
+
+@utility container-bo {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 font-display text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-dark disabled:hover:bg-brand;
+}
+@utility btn-outline {
+  @apply btn border border-brand text-brand hover:bg-brand hover:text-white disabled:hover:bg-transparent disabled:hover:text-brand;
+}
+@utility btn-ghost {
+  @apply btn px-3 font-medium text-ink/70 hover:bg-ink/5 hover:text-ink;
+}
+@utility field {
+  @apply w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm outline-none placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/20;
+}
+@utility label {
+  @apply mb-1.5 block text-xs font-semibold tracking-wide text-ink/60 uppercase;
+}
+@utility card {
+  @apply rounded-2xl bg-white shadow-[0_14px_34px_-22px_rgb(15_23_42/0.25)] ring-1 ring-ink/5;
+}
+@utility page-title {
+  @apply text-2xl font-bold text-ink sm:text-3xl;
+}
+@utility section-title {
+  @apply text-base font-bold text-ink;
+}
