@@ -36,7 +36,7 @@ export function EntetePage({ titre, children }: { titre: ReactNode; children?: R
   );
 }
 
-export const th = "px-4 py-3 text-left text-xs font-semibold tracking-wide whitespace-nowrap text-ink/60 uppercase";
+export const th = "px-4 py-3 text-left text-xs font-medium whitespace-nowrap text-muted";
 export const td = "px-4 py-3.5 align-middle";
 
 export function IconeModifier() {

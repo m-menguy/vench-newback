@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import { urlSite } from "@/lib/navigation";
+
 import { FormulaireConnexion } from "./FormulaireConnexion";
 
 export const metadata: Metadata = { title: "Connexion" };
@@ -9,13 +11,18 @@ export default async function Connexion({ searchParams }: PageProps<"/connexion"
   const { retour } = await searchParams;
   return (
     <main className="grid flex-1 place-items-center px-4 py-16">
-      <div className="card w-full max-w-sm p-8 ring-brand">
-        <div className="mb-8 flex items-center gap-4">
-          <Image src="/img/logo.svg" alt="Vench" width={169} height={36} priority className="h-7 w-auto" />
-          <span className="h-6 w-px bg-brand" aria-hidden />
-          <span className="text-sm font-semibold tracking-wide uppercase">Back office</span>
+      <div className="w-full max-w-sm">
+        <div className="card p-8">
+          <div className="mb-6 flex items-center gap-3">
+            <Image src="/img/logo.svg" alt="Vench" width={169} height={36} priority className="h-6 w-auto" />
+            <span className="rounded-md bg-ink px-2 py-0.5 text-xs font-semibold text-white">Back office</span>
+          </div>
+          <h1 className="mb-5 text-2xl font-bold">Se connecter</h1>
+          <FormulaireConnexion retour={typeof retour === "string" ? retour : ""} />
         </div>
-        <FormulaireConnexion retour={typeof retour === "string" ? retour : ""} />
+        <a href={urlSite} className="mt-4 block text-center text-sm text-muted underline underline-offset-2 hover:text-ink">
+          ← Retour au site Vench
+        </a>
       </div>
     </main>
   );

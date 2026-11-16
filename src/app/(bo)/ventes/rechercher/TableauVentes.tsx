@@ -37,7 +37,7 @@ export function TableauVentes({ ventes }: { ventes: Ligne[] }) {
       <button
         type="button"
         onClick={() => setTri((t) => ({ cle, sens: t.cle === cle ? (-t.sens as 1 | -1) : 1 }))}
-        className="inline-flex items-center gap-1 uppercase hover:text-ink"
+        className="inline-flex items-center gap-1 hover:text-ink"
       >
         {libelle}
         <span className={tri.cle === cle ? "text-brand" : "text-ink/30"} aria-hidden>

@@ -37,7 +37,7 @@ export function Pagination({
           key={n}
           href={url(n)}
           aria-current={n === page ? "page" : undefined}
-          className={`${base} ${n === page ? "bg-brand font-semibold text-white" : "text-ink/70 hover:bg-ink/5"}`}
+          className={`${base} ${n === page ? "bg-ink font-semibold text-white" : "text-ink/70 hover:bg-ink/5"}`}
         >
           {n}
         </Link>

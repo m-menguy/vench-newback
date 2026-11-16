@@ -2,6 +2,9 @@ import { typesVendeur } from "@/lib/types";
 
 export type Lien = { href: string; label: string };
 
+/** Site public (vench-newfront), pour le bouton « Retour au site ». À renseigner par environnement. */
+export const urlSite = process.env.NEXT_PUBLIC_URL_SITE ?? "http://localhost:3000";
+
 export const navigation: Lien[] = [
   { href: "/ventes", label: "Ventes" },
   { href: "/abonnes", label: "Abonnés" },

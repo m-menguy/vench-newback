@@ -4,7 +4,7 @@ export default function BackOfficeLayout({ children }: { children: React.ReactNo
   return (
     <>
       <Header />
-      <main id="contenu" className="container-bo flex-1 pt-6 pb-16">
+      <main id="contenu" className="container-bo flex-1 pt-8 pb-16">
         {children}
       </main>
     </>

@@ -23,7 +23,7 @@ export function SaisieVente({ vente, vendeursInitiaux, parIA, tribunaux, typesDe
   if (etape === 1) {
     return (
       <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
-        <aside className="card flex flex-col items-center gap-4 bg-brand-soft p-6 text-center ring-brand/20">
+        <aside className="card flex flex-col items-center gap-4 border-brand/20 bg-brand-soft p-6 text-center">
           <span className="grid size-12 place-items-center rounded-full bg-brand text-2xl font-bold text-white" aria-hidden>
             !
           </span>

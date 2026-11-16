@@ -6,9 +6,24 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { deconnexion } from "@/app/actions";
-import { navigation } from "@/lib/navigation";
+import { navigation, urlSite } from "@/lib/navigation";
 
 const lien = "text-ink/70 transition-colors hover:text-ink";
+
+/** Bouton de sortie vers le site public */
+function RetourSite({ className = "" }: { className?: string }) {
+  return (
+    <a
+      href={urlSite}
+      className={`inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-sm font-semibold whitespace-nowrap text-ink transition-colors hover:border-brand hover:text-brand ${className}`}
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-brand" aria-hidden>
+        <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+      </svg>
+      Retour au site
+    </a>
+  );
+}
 
 export function Header() {
   const pathname = usePathname();
@@ -16,87 +31,87 @@ export function Header() {
   const estActif = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 pt-3">
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-white">
       <div className="container-bo">
-        <div className="relative rounded-2xl bg-white shadow-[0_14px_34px_-18px_rgb(15_23_42/0.25)] ring-1 ring-brand">
-          <div className="flex h-[4.5rem] items-center gap-8 pr-3 pl-6">
-            <Link href="/ventes" className="flex shrink-0 items-center gap-4" onClick={() => setOuvert(false)}>
-              <Image src="/img/logo.svg" alt="Vench" width={169} height={36} priority className="h-7 w-auto" />
-              <span className="h-6 w-px bg-brand" aria-hidden />
-              <span className="text-sm font-semibold tracking-wide text-ink uppercase">Back office</span>
-            </Link>
+        <div className="flex h-16 items-center gap-8">
+          <Link href="/ventes" className="flex shrink-0 items-center gap-3" onClick={() => setOuvert(false)}>
+            <Image src="/img/logo.svg" alt="Vench" width={169} height={36} priority className="h-6 w-auto" />
+            <span className="rounded-md bg-ink px-2 py-0.5 text-xs font-semibold text-white">Back office</span>
+          </Link>
 
-            <nav className="hidden flex-1 justify-center lg:flex" aria-label="Navigation principale">
-              <ul className="flex items-center gap-8 xl:gap-10">
-                {navigation.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      aria-current={estActif(item.href) ? "page" : undefined}
-                      className={`relative block py-2 text-sm whitespace-nowrap after:absolute after:-bottom-0.5 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-brand after:transition-transform after:duration-300 ${
-                        estActif(item.href) ? "font-medium text-ink after:scale-100" : `${lien} after:scale-0`
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+          <nav className="hidden flex-1 lg:block" aria-label="Navigation principale">
+            <ul className="flex items-center gap-6 xl:gap-8">
+              {navigation.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={estActif(item.href) ? "page" : undefined}
+                    className={`relative block py-2 text-sm whitespace-nowrap after:absolute after:-bottom-0.5 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-brand ${
+                      estActif(item.href) ? "font-medium text-ink after:scale-100" : `${lien} after:scale-0`
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-            <div className="ml-auto hidden items-center gap-1 lg:flex">
-              <Link
-                href="/parametres"
-                title="Paramètres"
-                aria-label="Paramètres"
-                className={`rounded-xl p-2.5 hover:bg-ink/5 ${estActif("/parametres") ? "text-brand" : lien}`}
-              >
-                <IconeReglages />
-              </Link>
-              <form action={deconnexion}>
-                <button type="submit" title="Se déconnecter" aria-label="Se déconnecter" className={`rounded-xl p-2.5 hover:bg-ink/5 ${lien}`}>
-                  <IconeDeconnexion />
-                </button>
-              </form>
-            </div>
-
-            <button
-              type="button"
-              className="ml-auto rounded-md p-2 text-ink lg:hidden"
-              aria-expanded={ouvert}
-              aria-controls="menu-mobile"
-              aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
-              onClick={() => setOuvert((o) => !o)}
+          <div className="ml-auto hidden items-center gap-1 lg:flex">
+            <Link
+              href="/parametres"
+              title="Paramètres"
+              aria-label="Paramètres"
+              aria-current={estActif("/parametres") ? "page" : undefined}
+              className={`rounded-md p-2 hover:bg-ink/5 ${estActif("/parametres") ? "text-brand" : lien}`}
             >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                {ouvert ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-              </svg>
-            </button>
+              <IconeReglages />
+            </Link>
+            <form action={deconnexion}>
+              <button type="submit" title="Se déconnecter" aria-label="Se déconnecter" className={`rounded-md p-2 hover:bg-ink/5 ${lien}`}>
+                <IconeDeconnexion />
+              </button>
+            </form>
+            <RetourSite className="ml-2" />
           </div>
 
-          {ouvert && (
-            <nav id="menu-mobile" className="border-t border-ink/10 px-6 pt-2 pb-5 lg:hidden" aria-label="Navigation mobile">
-              <ul className="flex flex-col">
-                {[...navigation, { href: "/parametres", label: "Paramètres" }].map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} onClick={() => setOuvert(false)} className={`flex items-center gap-2 py-2.5 ${lien}`}>
-                      {item.label}
-                      {estActif(item.href) && <span aria-hidden className="size-1.5 rounded-full bg-brand" />}
-                    </Link>
-                  </li>
-                ))}
-                <li className="mt-3">
-                  <form action={deconnexion}>
-                    <button type="submit" className="btn-outline">
-                      Se déconnecter
-                    </button>
-                  </form>
-                </li>
-              </ul>
-            </nav>
-          )}
+          <button
+            type="button"
+            className="ml-auto rounded-md p-2 text-ink lg:hidden"
+            aria-expanded={ouvert}
+            aria-controls="menu-mobile"
+            aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
+            onClick={() => setOuvert((o) => !o)}
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+              {ouvert ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
         </div>
       </div>
+
+      {ouvert && (
+        <nav id="menu-mobile" className="border-t border-line/70 lg:hidden" aria-label="Navigation mobile">
+          <ul className="container-bo flex flex-col pt-2 pb-5">
+            {[...navigation, { href: "/parametres", label: "Paramètres" }].map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} onClick={() => setOuvert(false)} className={`flex items-center gap-2 py-2.5 ${lien}`}>
+                  {item.label}
+                  {estActif(item.href) && <span aria-hidden className="size-1.5 rounded-full bg-brand" />}
+                </Link>
+              </li>
+            ))}
+            <li className="mt-3 flex flex-wrap gap-2">
+              <RetourSite />
+              <form action={deconnexion}>
+                <button type="submit" className="rounded-md border border-line px-3 py-2 text-sm font-medium text-ink/70 hover:text-ink">
+                  Se déconnecter
+                </button>
+              </form>
+            </li>
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }

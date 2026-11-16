@@ -65,9 +65,9 @@ export function ChoixVendeur({
             <table className="w-full text-sm">
               <thead className="sticky top-0 bg-surface">
                 <tr>
-                  <th className="px-4 py-2 text-left text-xs font-semibold text-ink/60 uppercase">Nom</th>
-                  <th className="px-4 py-2 text-left text-xs font-semibold text-ink/60 uppercase">Adresse</th>
-                  <th className="px-4 py-2 text-left text-xs font-semibold text-ink/60 uppercase">Téléphone</th>
+                  <th className="px-4 py-2 text-left text-xs font-medium text-muted">Nom</th>
+                  <th className="px-4 py-2 text-left text-xs font-medium text-muted">Adresse</th>
+                  <th className="px-4 py-2 text-left text-xs font-medium text-muted">Téléphone</th>
                   <th />
                 </tr>
               </thead>

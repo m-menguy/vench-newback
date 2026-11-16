@@ -5,21 +5,21 @@ import { usePathname } from "next/navigation";
 
 import type { Lien } from "@/lib/navigation";
 
-/** Onglets de second niveau (Ventes, Vendeurs) */
+/** Onglets de second niveau (Ventes, Vendeurs), en pastilles comme sur le site public */
 export function SousMenu({ liens }: { liens: Lien[] }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Sous-menu" className="mb-8 overflow-x-auto border-b border-line">
-      <ul className="flex gap-1">
+    <nav aria-label="Sous-menu" className="mb-8">
+      <ul className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
         {liens.map((l) => {
           const actif = pathname === l.href || pathname.startsWith(`${l.href}/`);
           return (
-            <li key={l.href}>
+            <li key={l.href} className="shrink-0">
               <Link
                 href={l.href}
                 aria-current={actif ? "page" : undefined}
-                className={`-mb-px block border-b-2 px-4 py-3 text-sm whitespace-nowrap transition-colors ${
-                  actif ? "border-brand font-medium text-brand" : "border-transparent text-ink/70 hover:text-ink"
+                className={`block rounded-full border px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors ${
+                  actif ? "border-ink bg-ink text-white" : "border-line bg-white text-ink/75 hover:border-ink/40 hover:text-ink"
                 }`}
               >
                 {l.label}
