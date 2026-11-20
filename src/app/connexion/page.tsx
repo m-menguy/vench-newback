@@ -13,9 +13,9 @@ export default async function Connexion({ searchParams }: PageProps<"/connexion"
     <main className="grid flex-1 place-items-center px-4 py-16">
       <div className="w-full max-w-sm">
         <div className="card p-8">
-          <div className="mb-6 flex items-center gap-3">
+          <div className="mb-6 flex flex-col items-center gap-2.5">
             <Image src="/img/logo.svg" alt="Vench" width={169} height={36} priority className="h-6 w-auto" />
-            <span className="rounded-md bg-ink px-2 py-0.5 text-xs font-semibold text-white">Back office</span>
+            <span className="rounded bg-ink px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-white">Back office</span>
           </div>
           <h1 className="mb-5 text-2xl font-bold">Se connecter</h1>
           <FormulaireConnexion retour={typeof retour === "string" ? retour : ""} />

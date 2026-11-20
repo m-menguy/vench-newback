@@ -34,9 +34,9 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-line/70 bg-white">
       <div className="container-bo">
         <div className="flex h-16 items-center gap-8">
-          <Link href="/ventes" className="flex shrink-0 items-center gap-3" onClick={() => setOuvert(false)}>
+          <Link href="/ventes" className="flex shrink-0 flex-col items-center gap-2.5" onClick={() => setOuvert(false)}>
             <Image src="/img/logo.svg" alt="Vench" width={169} height={36} priority className="h-6 w-auto" />
-            <span className="rounded-md bg-ink px-2 py-0.5 text-xs font-semibold text-white">Back office</span>
+            <span className="rounded bg-ink px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-white">Back office</span>
           </Link>
 
           <nav className="hidden flex-1 lg:block" aria-label="Navigation principale">
@@ -46,8 +46,8 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={estActif(item.href) ? "page" : undefined}
-                    className={`relative block py-2 text-sm whitespace-nowrap after:absolute after:-bottom-0.5 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-brand ${
-                      estActif(item.href) ? "font-medium text-ink after:scale-100" : `${lien} after:scale-0`
+                    className={`block py-2 text-sm whitespace-nowrap ${
+                      estActif(item.href) ? "font-medium text-ink" : lien
                     }`}
                   >
                     {item.label}
@@ -95,9 +95,13 @@ export function Header() {
           <ul className="container-bo flex flex-col pt-2 pb-5">
             {[...navigation, { href: "/parametres", label: "Paramètres" }].map((item) => (
               <li key={item.href}>
-                <Link href={item.href} onClick={() => setOuvert(false)} className={`flex items-center gap-2 py-2.5 ${lien}`}>
+                <Link
+                  href={item.href}
+                  onClick={() => setOuvert(false)}
+                  aria-current={estActif(item.href) ? "page" : undefined}
+                  className={`block py-2.5 ${estActif(item.href) ? "font-medium text-ink" : lien}`}
+                >
                   {item.label}
-                  {estActif(item.href) && <span aria-hidden className="size-1.5 rounded-full bg-brand" />}
                 </Link>
               </li>
             ))}

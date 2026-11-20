@@ -23,15 +23,28 @@ export type SlugVendeur = (typeof typesVendeur)[number]["slug"];
 export type Vendeur = {
   id: number;
   type: TypeVendeur;
+  /** Nom affiché dans les listes (cabinet ou « Titre NOM Prénom ») */
   nom: string;
+  /** Informations personnelles du contact */
+  titre?: string;
+  qualite?: string;
+  prenom?: string;
+  nomFamille?: string;
+  fax?: string;
+  /** Cabinet */
+  tribunalCode?: string;
+  cabinet?: string;
   adresse: string;
   codePostal: string;
   ville: string;
   telephone?: string;
   email?: string;
   siteWeb?: string;
+  observations?: string;
   /** Fiche créée à la volée lors d'une saisie, à valider */
   temporaire: boolean;
+  /** Widget des ventes activé sur le site du vendeur */
+  widget?: boolean;
 };
 
 export const resultatsVente = [
@@ -62,6 +75,8 @@ export type Vente = {
   miseAPrix: number;
   journal?: string;
   vendeurIds: number[];
+  /** Annonce publiée sur le site */
+  visible: boolean;
   resultat?: ResultatVente;
   prixAdjudication?: number;
   avocatAdjudicataireId?: number;

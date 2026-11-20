@@ -97,9 +97,17 @@ export async function enregistrerAbonne(_: EtatFormulaire, fd: FormData): Promis
 }
 
 export async function enregistrerVendeur(_: EtatFormulaire, fd: FormData): Promise<EtatFormulaire> {
-  if (!texte(fd, "nom") || !texte(fd, "ville")) return { erreur: "Le nom et la ville sont obligatoires." };
-  // TODO : création / mise à jour du vendeur via l'API.
-  redirect(`/vendeurs/${texte(fd, "slug")}?ok=1`);
+  if (!texte(fd, "nomFamille") && !texte(fd, "cabinet")) return { erreur: "Renseignez le nom ou le nom du cabinet." };
+  if (!texte(fd, "ville")) return { erreur: "La ville est obligatoire." };
+  const cp = texte(fd, "codePostal");
+  if (cp && !/^\d{5}$/.test(cp)) return { erreur: "Le code postal doit comporter 5 chiffres." };
+  const email = texte(fd, "email");
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { erreur: "L'adresse e-mail n'est pas valide." };
+  // TODO : création / mise à jour du vendeur via l'API. Le nom affiché dans les listes est le cabinet
+  // s'il existe, sinon « Titre NOM Prénom » ; temporaire === "oui", widget === "on".
+  const slug = texte(fd, "slug");
+  const id = texte(fd, "id");
+  redirect(id ? `/vendeurs/${slug}/${id}?ok=1` : `/vendeurs/${slug}?ok=1`);
 }
 
 export async function transfererVentes(_: EtatFormulaire, fd: FormData): Promise<EtatFormulaire> {

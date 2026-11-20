@@ -1,3 +1,4 @@
+import { tribunaux } from "@/data/referentiel";
 import type { Abonne, Vendeur, Vente } from "@/lib/types";
 
 // Données de démonstration (fictives) : à remplacer par l'API / la base de données.
@@ -104,10 +105,25 @@ export const vendeurs: Vendeur[] = Object.entries(effectifs).flatMap(([type, n])
     const lieu = choisir(villes);
     const id = prochainId;
     prochainId += 1 + Math.floor(r() * 3);
+    const t = type as Vendeur["type"];
+    const nom = structures[t](p);
+    const tribunal = tribunaux.find((x) => x.code === sansAccent(lieu.ville).toUpperCase().replace(/-/g, " "));
     return {
       id,
-      type: type as Vendeur["type"],
-      nom: structures[type as Vendeur["type"]](p),
+      type: t,
+      nom,
+      ...(t === "Particulier"
+        ? { prenom: p.prenom, nomFamille: p.nom }
+        : t === "Avocat" || t.endsWith("judiciaire") || t === "Notaire" || t === "Commissaire de justice"
+          ? {
+              titre: "Maître",
+              prenom: p.prenom,
+              nomFamille: p.nom,
+              qualite: t === "Avocat" ? `${p.femme ? "Avocate" : "Avocat"} au Barreau de ${lieu.ville}` : t,
+              cabinet: nom.startsWith("Maître") ? undefined : nom,
+              tribunalCode: tribunal?.code,
+            }
+          : { cabinet: nom }),
       adresse: `${1 + Math.floor(r() * 120)} ${choisir(["rue", "avenue", "boulevard", "place"])} ${choisir(["de la République", "Victor Hugo", "du Palais", "Gambetta", "Foch", "Pasteur"])}`,
       codePostal: lieu.cp,
       ville: lieu.ville.toUpperCase(),
@@ -164,6 +180,7 @@ export const ventes: Vente[] = gabarits.map((g, i) => {
     miseAPrix: g.miseAPrix,
     journal: choisir(journaux),
     vendeurIds: [avocat.id],
+    visible: !passee,
     ...(passee && i % 2 === 0
       ? { resultat: "Vente adjugée à" as const, prixAdjudication: Math.round(g.miseAPrix * 1.6), avocatAdjudicataireId: avocats[i + 5].id }
       : passee

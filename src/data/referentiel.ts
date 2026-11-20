@@ -344,3 +344,10 @@ export const departementsParRegion = regions.map((region) => ({
     .map((code) => departements.find((d) => d.code === code))
     .filter((d): d is Departement => d !== undefined),
 }));
+
+/** Département déduit d'un code postal (5 chiffres), ex. « 43000 » -> Haute-Loire */
+export function departementDuCodePostal(cp: string): Departement | undefined {
+  if (!/^\d{5}$/.test(cp)) return undefined;
+  const code = cp.startsWith("97") ? cp.slice(0, 3) : cp.slice(0, 2);
+  return departements.find((d) => d.code === code);
+}

@@ -135,3 +135,8 @@ export async function rechercherVendeurs({ type, nom = "", telephone = "" }: { t
     .filter((v) => contient(v.nom, nom) && (!tel || (v.telephone ?? "").includes(tel)))
     .slice(0, 20);
 }
+
+/** Ventes rattachées à un vendeur, les plus récentes d'abord */
+export async function ventesDuVendeur(id: number) {
+  return ventes.filter((v) => v.vendeurIds.includes(id)).sort((a, b) => b.dateVente.localeCompare(a.dateVente));
+}
