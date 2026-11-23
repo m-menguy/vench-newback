@@ -6,24 +6,9 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { deconnexion } from "@/app/actions";
-import { navigation, urlSite } from "@/lib/navigation";
+import { navigation } from "@/lib/navigation";
 
 const lien = "text-ink/70 transition-colors hover:text-ink";
-
-/** Bouton de sortie vers le site public */
-function RetourSite({ className = "" }: { className?: string }) {
-  return (
-    <a
-      href={urlSite}
-      className={`inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-sm font-semibold whitespace-nowrap text-ink transition-colors hover:border-brand hover:text-brand ${className}`}
-    >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-brand" aria-hidden>
-        <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-      </svg>
-      Retour au site
-    </a>
-  );
-}
 
 export function Header() {
   const pathname = usePathname();
@@ -72,7 +57,6 @@ export function Header() {
                 <IconeDeconnexion />
               </button>
             </form>
-            <RetourSite className="ml-2" />
           </div>
 
           <button
@@ -106,7 +90,6 @@ export function Header() {
               </li>
             ))}
             <li className="mt-3 flex flex-wrap gap-2">
-              <RetourSite />
               <form action={deconnexion}>
                 <button type="submit" className="rounded-md border border-line px-3 py-2 text-sm font-medium text-ink/70 hover:text-ink">
                   Se déconnecter

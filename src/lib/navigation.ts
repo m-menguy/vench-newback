@@ -9,6 +9,7 @@ export const navigation: Lien[] = [
   { href: "/ventes", label: "Ventes" },
   { href: "/abonnes", label: "Abonnés" },
   { href: "/vendeurs", label: "Vendeurs" },
+  { href: "/blog", label: "Blog" },
   { href: "/extraction", label: "Extraction données" },
   { href: "/anonymisation", label: "Anonymisation doc" },
 ];
@@ -21,3 +22,10 @@ export const sousMenuVentes: Lien[] = [
 ];
 
 export const sousMenuVendeurs: Lien[] = typesVendeur.map((t) => ({ href: `/vendeurs/${t.slug}`, label: t.libelle }));
+
+export const sousMenuBlog: Lien[] = [
+  { href: "/blog", label: "Articles" },
+  { href: "/blog/nouveau", label: "Nouvel article" },
+  { href: "/blog/categories", label: "Catégories" },
+  { href: "/blog/medias", label: "Médiathèque" },
+];

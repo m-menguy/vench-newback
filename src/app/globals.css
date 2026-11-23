@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Charte Vench (identique au front) : orange #ef7d00, texte #222, police Libre Franklin */
+/* Charte Vench (identique au front) : orange #ef7d00, texte #222, titres en Source Serif 4, texte et interface en Inter */
 @theme inline {
   --color-brand: #ef7d00;
   --color-brand-light: #fc9425;
@@ -10,20 +10,26 @@
   --color-muted: #777777;
   --color-line: #dddddd;
   --color-surface: #f5f5f5;
-  --font-sans: var(--font-libre-franklin), "Helvetica Neue", Arial, sans-serif;
-  --font-display: var(--font-libre-franklin), "Helvetica Neue", Arial, sans-serif;
+  /* font-serif : titres ; font-sans / font-display : texte, menu, boutons, champs, chiffres */
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
 }
 
 body {
   background: #faf8f6;
   color: var(--color-ink);
-  word-spacing: 0.06em;
 }
 
 @layer base {
   h1,
   h2,
   h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+  }
   nav,
   button,
   input,
@@ -62,8 +68,67 @@ body {
   @apply rounded-2xl border border-line/70 bg-white;
 }
 @utility page-title {
-  @apply text-2xl font-bold tracking-tight text-ink sm:text-3xl;
+  @apply font-serif text-2xl font-semibold tracking-tight text-ink sm:text-[2rem] sm:leading-tight;
 }
 @utility section-title {
-  @apply text-base font-bold text-ink;
+  @apply font-serif text-lg font-semibold text-ink;
+}
+
+/* Corps des articles de blog : identique à la mise en forme du site public (éditeur et aperçus) */
+@utility prose-article {
+  @apply text-[17px] leading-relaxed text-ink/90;
+
+  & > * + * {
+    @apply mt-5;
+  }
+  & h2 {
+    @apply mt-12 font-serif text-2xl font-bold text-ink;
+  }
+  & h3 {
+    @apply mt-9 font-serif text-xl font-bold text-ink;
+  }
+  & h4,
+  & h5 {
+    @apply mt-7 font-serif text-lg font-semibold text-ink;
+  }
+  & strong {
+    @apply font-semibold text-ink;
+  }
+  & a {
+    @apply font-medium text-brand underline decoration-brand/30 underline-offset-2 transition-colors hover:decoration-brand;
+  }
+  & ul,
+  & ol {
+    @apply space-y-2 pl-6;
+  }
+  & ul {
+    @apply list-disc marker:text-brand;
+  }
+  & ol {
+    @apply list-decimal marker:font-semibold marker:text-brand;
+  }
+  & img {
+    @apply mx-auto my-8 h-auto max-w-full rounded-xl;
+  }
+  & blockquote {
+    @apply rounded-r-xl border-l-4 border-brand bg-brand-soft px-5 py-4 italic;
+  }
+  & hr {
+    @apply my-10 border-line;
+  }
+  & table {
+    @apply block w-full overflow-x-auto rounded-xl border border-line text-left text-sm;
+  }
+  & th {
+    @apply bg-surface px-4 py-3 font-semibold;
+  }
+  & td {
+    @apply border-t border-line px-4 py-3 align-top;
+  }
+  & details {
+    @apply rounded-xl border border-line px-5 py-4;
+  }
+  & summary {
+    @apply cursor-pointer font-semibold text-ink;
+  }
 }

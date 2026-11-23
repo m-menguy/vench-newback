@@ -1,12 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Libre_Franklin } from "next/font/google";
+import { Inter, Source_Serif_4 } from "next/font/google";
 
 import "./globals.css";
 
-const libreFranklin = Libre_Franklin({
-  variable: "--font-libre-franklin",
+// Typographie du site public : Source Serif 4 pour les titres, Inter pour le texte et l'interface
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+});
+
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
+  subsets: ["latin"],
+  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {
@@ -20,7 +26,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${libreFranklin.variable} h-full antialiased`}>
+    <html lang="fr" className={`${inter.variable} ${sourceSerif.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">{children}</body>
     </html>
   );

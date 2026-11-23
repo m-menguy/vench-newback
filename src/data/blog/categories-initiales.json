@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "guide",
+    "libelle": "Guide des ventes aux enchères immobilières",
+    "libelleCourt": "Guide",
+    "description": "Conseils pratiques pour comprendre et réussir un achat aux enchères judiciaires."
+  },
+  {
+    "slug": "actualites",
+    "libelle": "Actualités",
+    "libelleCourt": "Actualités",
+    "description": "L'actualité des ventes aux enchères immobilières et de la réglementation."
+  },
+  {
+    "slug": "zoom-regional",
+    "libelle": "Zoom sur les enchères régionales",
+    "libelleCourt": "Zoom régional",
+    "description": "Panorama des ventes aux enchères par région et par tribunal."
+  }
+]
