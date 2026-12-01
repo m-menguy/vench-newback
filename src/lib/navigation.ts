@@ -9,6 +9,7 @@ export const navigation: Lien[] = [
   { href: "/ventes", label: "Ventes" },
   { href: "/abonnes", label: "Abonnés" },
   { href: "/vendeurs", label: "Vendeurs" },
+  { href: "/tribunaux", label: "Tribunaux" },
   { href: "/blog", label: "Blog" },
   { href: "/extraction", label: "Extraction données" },
   { href: "/anonymisation", label: "Anonymisation doc" },
